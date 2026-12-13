@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suraj Paul | ML Lead & AI Researcher</title>
+    <title>Suraj Paul | AI/ML Engineer & Computer Vision</title>
+    <meta name="description" content="Portfolio of Suraj Paul — AI/ML Engineer specializing in Computer Vision, Deep Learning, YOLO, FaceNet, and IoT-integrated intelligent systems.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
         
         :root {
-            --bg-dark: #030712;
+            --bg-dark: #020617;
             --accent-cyan: #22d3ee;
             --accent-indigo: #6366f1;
             --accent-emerald: #10b981;
@@ -20,7 +21,31 @@
             background-color: var(--bg-dark);
             color: #f1f5f9;
             overflow-x: hidden;
-            scroll-behavior: smooth;
+        }
+
+        /* Layered Techie Background */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
+        }
+
+        .bg-aurora {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            background:
+                radial-gradient(650px circle at 18% 18%, rgba(34, 211, 238, 0.12), transparent 60%),
+                radial-gradient(600px circle at 82% 24%, rgba(99, 102, 241, 0.13), transparent 60%),
+                radial-gradient(700px circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 65%);
         }
 
         #tensorCanvas {
@@ -35,55 +60,48 @@
 
         .ambient-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: radial-gradient(circle at 50% 30%, rgba(3, 7, 18, 0.2) 0%, rgba(3, 7, 18, 0.88) 80%, rgba(3, 7, 18, 0.98) 100%);
+            background: radial-gradient(circle at 50% 30%, rgba(2, 6, 23, 0.15) 0%, rgba(2, 6, 23, 0.72) 80%, rgba(2, 6, 23, 0.94) 100%);
+        }
+
+        .nav-glass {
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         .glass-panel {
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 23, 42, 0.68);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .glass-panel:hover {
             border-color: rgba(34, 211, 238, 0.4);
-            background: rgba(15, 23, 42, 0.82);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 45px -10px rgba(34, 211, 238, 0.12);
-        }
-
-        .profile-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 2.5rem;
+            background: rgba(15, 23, 42, 0.84);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px -12px rgba(34, 211, 238, 0.15);
         }
 
         .profile-frame {
             position: relative;
-            width: 280px;
-            height: 350px; 
+            width: 260px;
+            height: 325px;
             padding: 3px;
-            background: linear-gradient(135deg, var(--accent-cyan), #6366f1, #10b981);
-            border-radius: 24px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
+            border-radius: 22px;
             box-shadow: 0 0 45px rgba(34, 211, 238, 0.22);
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
         .profile-img {
             width: 100%;
             height: 100%;
-            object-fit: cover; 
-            border-radius: 21px;
+            object-fit: cover;
+            border-radius: 19px;
             background: #0f172a;
         }
 
@@ -91,100 +109,343 @@
 
         .tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            font-weight: 600;
+            font-size: 0.72rem;
+            font-weight: 500;
             padding: 4px 10px;
             border-radius: 6px;
             background: rgba(34, 211, 238, 0.08);
-            border: 1px solid rgba(34, 211, 238, 0.25);
+            border: 1px solid rgba(34, 211, 238, 0.22);
             color: var(--accent-cyan);
-            letter-spacing: 0.5px;
             display: inline-block;
         }
 
-        .name-glow {
-            text-shadow: 0 0 40px rgba(255, 255, 255, 0.18), 0 0 80px rgba(34, 211, 238, 0.12);
+        .tag-emerald {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #34d399;
+            display: inline-block;
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-    <!-- 3D Neural Isometric Loop Canvas -->
+    <!-- Multi-Layered Techie Background -->
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-aurora"></div>
     <canvas id="tensorCanvas"></canvas>
     <div class="ambient-overlay"></div>
 
-    <!-- Header Section -->
-    <header class="relative pt-20 pb-16 px-6">
-        <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+    <!-- Sticky Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="mono text-sm font-bold tracking-wider text-white flex items-center gap-2 hover:text-cyan-400 transition">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <span>SURAJ</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm text-slate-300 font-medium">
+                <a href="#experience" class="hover:text-cyan-400 transition">Experience</a>
+                <a href="#projects" class="hover:text-cyan-400 transition">Projects</a>
+                <a href="#skills" class="hover:text-cyan-400 transition">Skills</a>
+                <a href="#education" class="hover:text-cyan-400 transition">Education</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="./Suraj_Paul_Resume.pdf.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500 hover:text-slate-950 font-semibold rounded-lg transition text-xs mono">
+                    RESUME PDF
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <div class="profile-container">
-                <div class="profile-frame">
-                    <img src="14266.jpg.jpeg" 
-                         alt="Suraj Paul" 
-                         onerror="this.onerror=null; this.src='https://via.placeholder.com/280x350/020617/22d3ee?text=Suraj+Paul';"
-                         class="profile-img">
+            <!-- Left Column: Value Proposition -->
+            <div class="lg:col-span-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs mono mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Open to AI/ML & Computer Vision Roles
+                </div>
+
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4">
+                    Suraj Paul
+                </h1>
+
+                <p class="mono text-sm sm:text-base text-cyan-400 font-semibold tracking-wide uppercase mb-6">
+                    AI/ML Engineer &nbsp;|&nbsp; Computer Vision &nbsp;|&nbsp; Deep Learning
+                </p>
+
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    Research-focused <span class="text-white font-semibold">BCA (Honours with Research)</span> student and former <span class="text-white font-semibold">Machine Learning Lead Intern</span> building practical, real-time computer vision pipelines, YOLO-based industrial tracking systems, and ESP32-integrated intelligent solutions.
+                </p>
+
+                <!-- Primary CTAs -->
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-8">
+                    <a href="#projects" class="px-7 py-3.5 bg-cyan-500 text-slate-950 font-bold rounded-xl hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20 text-sm mono">
+                        VIEW PROJECTS
+                    </a>
+                    <a href="./Suraj_Paul_Resume.pdf.pdf" download="Suraj_Paul_Resume.pdf" class="px-7 py-3.5 bg-slate-800/80 border border-slate-700 text-white font-bold rounded-xl hover:border-cyan-400/50 hover:bg-slate-800 transition text-sm mono">
+                        DOWNLOAD CV
+                    </a>
+                    <a href="#contact" class="px-7 py-3.5 bg-transparent border border-slate-700 text-slate-300 font-semibold rounded-xl hover:text-white hover:border-slate-500 transition text-sm mono">
+                        GET IN TOUCH
+                    </a>
+                </div>
+
+                <!-- Quick Social Links -->
+                <div class="flex flex-wrap justify-center lg:justify-start items-center gap-6 text-sm text-slate-400 mono">
+                    <a href="https://github.com/Suraj713427" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition flex items-center gap-2">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/surajpaul2005" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition flex items-center gap-2">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="mailto:suryapaul713427@gmail.com" class="hover:text-cyan-400 transition flex items-center gap-2">
+                        <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        Email
+                    </a>
+                    <span class="text-slate-500">West Bengal, India</span>
                 </div>
             </div>
 
-            <!-- Full Name Rendered in Clean Solid White -->
-            <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tight text-white name-glow">
-                SURAJ PAUL
-            </h1>
-
-            <p class="text-xl md:text-2xl text-slate-300 font-medium max-w-3xl mb-10 leading-relaxed">
-                <span class="text-white font-semibold">Machine Learning Lead</span> & AI Researcher specializing in 
-                <span class="text-cyan-400">Deep Learning, Computer Vision</span>, and hardware-secured autonomous systems.
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#experience" class="px-8 py-3.5 bg-cyan-500 text-slate-950 font-bold rounded-xl hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20 text-sm mono">
-                    VIEW EXPERIENCE
-                </a>
-                <a href="#projects" class="px-8 py-3.5 bg-slate-800/80 border border-slate-700 text-slate-200 font-bold rounded-xl hover:bg-slate-700 transition-all text-sm mono">
-                    EXPLORE PROJECTS
-                </a>
+            <!-- Right Column: Portrait -->
+            <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                <div class="profile-frame">
+                    <img src="14266.jpg.jpeg"
+                         alt="Suraj Paul"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/260x325/020617/22d3ee?text=Suraj+Paul';"
+                         class="profile-img">
+                </div>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-5xl mx-auto px-6 space-y-28 pb-28">
-        
-        <!-- Profile & Education -->
-        <section id="about">
-            <h2 class="mono text-cyan-400 text-xs mb-8 tracking-[0.35em] uppercase font-bold">01 // Profile & Education</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-panel p-8 md:col-span-2">
-                    <h3 class="text-xl font-bold text-white mb-3">Executive Summary</h3>
-                    <p class="text-slate-300 leading-relaxed text-sm md:text-base">
-                        Research-driven <span class="text-white font-semibold">BCA (Hons. with Research)</span> scholar with an applied track record in neural architectures, deep learning pipelines, and edge computing. Proven experience taking computer vision systems from experimental R&D to real-world industrial and embedded deployments.
-                    </p>
-                </div>
-                <div class="glass-panel p-8">
-                    <p class="mono text-xs text-cyan-400 font-semibold uppercase tracking-wider mb-2">Academic Record</p>
-                    <h4 class="text-white font-bold text-base">Brainware University</h4>
-                    <p class="text-slate-300 text-sm mt-1">BCA (Honours with Research)</p>
-                    <div class="mt-4 pt-4 border-t border-white/5 space-y-1">
-                        <p class="text-xs text-slate-400">Current CGPA: <span class="text-cyan-300 font-bold mono">9.20</span></p>
-                        <p class="text-xs text-slate-400">Expected Graduation: <span class="text-slate-200 mono">2027</span></p>
-                        <p class="text-xs text-slate-500">Kolkata, India</p>
+    <main class="max-w-6xl mx-auto px-6 space-y-24 pb-28">
+
+        <!-- Professional Experience -->
+        <section id="experience" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="mono text-cyan-400 text-xs tracking-[0.3em] uppercase font-bold">Professional Experience</h2>
+                <div class="h-px bg-white/10 flex-grow ml-6"></div>
+            </div>
+
+            <div class="glass-panel p-8 md:p-10 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white">Machine Learning Lead Intern</h3>
+                        <p class="text-cyan-400 font-semibold mono text-sm mt-1">Vigilantia Praesidium Pvt. Ltd.</p>
                     </div>
+                    <span class="self-start text-slate-300 font-semibold mono text-xs px-3.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700">
+                        OCT 2025 — APR 2026
+                    </span>
+                </div>
+
+                <ul class="space-y-3.5 text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 mt-1 text-xs">▸</span>
+                        <span>Developed an <strong class="text-white">AI-based Saree Counting and Inventory Monitoring System</strong> using YOLOv8 to detect, track, and count sarees in industrial environments.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 mt-1 text-xs">▸</span>
+                        <span>Built and validated multi-source ingestion workflows handling <strong class="text-white">rack images, recorded videos, and live camera feeds</strong> for automated inventory counting.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 mt-1 text-xs">▸</span>
+                        <span>Contributed to end-to-end machine learning development and computer vision implementation tailored for a real-world industrial inventory-monitoring use case.</span>
+                    </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                    <span class="tag">Python</span>
+                    <span class="tag">YOLOv8</span>
+                    <span class="tag">OpenCV</span>
+                    <span class="tag">Object Detection & Tracking</span>
+                    <span class="tag">Live Video Pipelines</span>
                 </div>
             </div>
         </section>
 
-        <!-- Technical Stack -->
-        <section id="skills">
-            <h2 class="mono text-cyan-400 text-xs mb-8 tracking-[0.35em] uppercase font-bold">02 // Technical Stack</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+        <!-- Selected Projects -->
+        <section id="projects" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="mono text-cyan-400 text-xs tracking-[0.3em] uppercase font-bold">Selected Projects</h2>
+                <div class="h-px bg-white/10 flex-grow ml-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Project 1: Identity Defenders -->
+                <article class="glass-panel p-7 flex flex-col justify-between group">
+                    <div>
+                        <span class="mono text-[11px] text-cyan-400 uppercase tracking-wider font-semibold block mb-3">Computer Vision & Security</span>
+
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition mb-2">
+                            Identity Defenders
+                        </h3>
+                        <p class="text-xs text-slate-400 mono mb-4">AI-Based Face Recognition Security System</p>
+
+                        <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 mt-1 text-xs">•</span>
+                                <span>Engineered a real-time webcam face recognition pipeline using Python, OpenCV, FaceNet embeddings, and MTCNN detection.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 mt-1 text-xs">•</span>
+                                <span>Automated unknown-face detection with instant Telegram image alerts and wireless ESP32 actuation for a physical solenoid lock.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 mt-1 text-xs">•</span>
+                                <span>Integrated Elliptic Curve Cryptography (ECC) to encrypt lock/unlock control messages across the hardware workflow.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+                        <span class="tag">FaceNet</span>
+                        <span class="tag">MTCNN</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">ESP32</span>
+                        <span class="tag">ECC</span>
+                        <span class="tag">Telegram API</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: Automated Attendance -->
+                <article class="glass-panel p-7 flex flex-col justify-between group">
+                    <div>
+                        <span class="mono text-[11px] text-cyan-400 uppercase tracking-wider font-semibold block mb-3">Recognition & Analytics</span>
+
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition mb-2">
+                            Automated Student Attendance System
+                        </h3>
+                        <p class="text-xs text-slate-400 mono mb-4">Monitoring & Analytics Pipeline</p>
+
+                        <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 mt-1 text-xs">•</span>
+                                <span>Built a multi-student, real-time facial recognition attendance pipeline using Python, OpenCV, and FaceNet.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 mt-1 text-xs">•</span>
+                                <span>Implemented automated local CSV attendance logging for reliable record keeping and downstream analysis.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 mt-1 text-xs">•</span>
+                                <span>Developed automated daily, weekly, and monthly attendance analytics paired with instant Telegram API reporting.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+                        <span class="tag">Python</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">FaceNet</span>
+                        <span class="tag">CSV Logging</span>
+                        <span class="tag">Telegram API</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Road Guard AI -->
+                <article class="glass-panel p-7 flex flex-col justify-between group">
+                    <div>
+                        <span class="mono text-[11px] text-emerald-400 uppercase tracking-wider font-semibold block mb-3">Safety & Embedded AI</span>
+
+                        <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition mb-2">
+                            Road Guard AI
+                        </h3>
+                        <p class="text-xs text-slate-400 mono mb-4">Collision Avoidance & Drowsiness Detection</p>
+
+                        <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 mt-1 text-xs">•</span>
+                                <span>Created an AI-assisted driver safety system combining real-time facial analysis for drowsiness detection with YOLO-based object detection.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 mt-1 text-xs">•</span>
+                                <span>Paired vision-based obstacle detection with hardware distance sensing to identify nearby collision hazards.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 mt-1 text-xs">•</span>
+                                <span>Integrated automated buzzer alerts to deliver immediate audio warnings upon detecting driver fatigue or road hazards.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+                        <span class="tag-emerald">YOLO</span>
+                        <span class="tag-emerald">OpenCV</span>
+                        <span class="tag-emerald">Facial Analysis</span>
+                        <span class="tag-emerald">Distance Sensing</span>
+                        <span class="tag-emerald">Arduino</span>
+                    </div>
+                </article>
+
+                <!-- Project 4: Gym Posture Detection & Diet Analysis -->
+                <article class="glass-panel p-7 flex flex-col justify-between group">
+                    <div>
+                        <span class="mono text-[11px] text-emerald-400 uppercase tracking-wider font-semibold block mb-3">Pose Estimation & Nutrition AI</span>
+
+                        <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition mb-2">
+                            Gym Posture Detection & Diet Analysis
+                        </h3>
+                        <p class="text-xs text-slate-400 mono mb-4">Real-Time Form Correction & Fitness Assistant</p>
+
+                        <ul class="space-y-2.5 text-slate-300 text-sm leading-relaxed mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 mt-1 text-xs">•</span>
+                                <span>Developed a real-time pose estimation system using MediaPipe and OpenCV to track joint angles during compound lifts (squats, bench press, deadlifts).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 mt-1 text-xs">•</span>
+                                <span>Built live audio-visual form alerts triggered immediately when anatomical angles deviate beyond safe biomechanical thresholds.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-400 mt-1 text-xs">•</span>
+                                <span>Integrated kinematic workout logs with personalized diet analysis and macronutrient recommendations for hypertrophy and fitness goals.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/5">
+                        <span class="tag-emerald">Python</span>
+                        <span class="tag-emerald">MediaPipe</span>
+                        <span class="tag-emerald">OpenCV</span>
+                        <span class="tag-emerald">Streamlit</span>
+                        <span class="tag-emerald">Pose Estimation</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="mono text-cyan-400 text-xs tracking-[0.3em] uppercase font-bold">Technical Skills</h2>
+                <div class="h-px bg-white/10 flex-grow ml-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="glass-panel p-6">
-                    <h3 class="mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-4">Core & ML</h3>
+                    <h3 class="mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-4">Programming & AI/ML</h3>
                     <div class="flex flex-wrap gap-2">
                         <span class="tag">Python</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Deep Learning</span>
                         <span class="tag">TensorFlow</span>
                         <span class="tag">PyTorch</span>
-                        <span class="tag">Scikit-Learn</span>
-                        <span class="tag">Pandas</span>
+                        <span class="tag">Scikit-learn</span>
                     </div>
                 </div>
 
@@ -193,542 +454,305 @@
                     <div class="flex flex-wrap gap-2">
                         <span class="tag">OpenCV</span>
                         <span class="tag">YOLOv8</span>
+                        <span class="tag">YOLOv11</span>
                         <span class="tag">FaceNet</span>
                         <span class="tag">MTCNN</span>
-                        <span class="tag">MediaPipe</span>
                     </div>
                 </div>
 
                 <div class="glass-panel p-6">
-                    <h3 class="mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-4">Embedded & Security</h3>
+                    <h3 class="mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-4">IoT & API Integration</h3>
                     <div class="flex flex-wrap gap-2">
                         <span class="tag">ESP32</span>
-                        <span class="tag">IoT Protocols</span>
-                        <span class="tag">ECC</span>
-                        <span class="tag">AES-GCM</span>
-                        <span class="tag">Firebase</span>
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Telegram API</span>
                     </div>
                 </div>
 
                 <div class="glass-panel p-6">
-                    <h3 class="mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-4">Web & Workflow</h3>
+                    <h3 class="mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-4">Security & Web</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="tag">Streamlit</span>
+                        <span class="tag">Elliptic Curve Cryptography (ECC)</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
                         <span class="tag">Node.js</span>
-                        <span class="tag">DBMS</span>
-                        <span class="tag">Telegram API</span>
-                        <span class="tag">HTML/CSS</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 sm:col-span-2">
+                    <h3 class="mono text-xs uppercase tracking-wider text-emerald-400 font-bold mb-4">Core Professional Strengths</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-emerald">Leadership</span>
+                        <span class="tag-emerald">Teamwork</span>
+                        <span class="tag-emerald">Problem-Solving</span>
+                        <span class="tag-emerald">Time Management</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Professional Experience -->
-        <section id="experience">
-            <h2 class="mono text-cyan-400 text-xs mb-8 tracking-[0.35em] uppercase font-bold">03 // Experience Log</h2>
-            <div class="glass-panel p-8 md:p-10">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+        <!-- Education & Certifications -->
+        <section id="education" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="mono text-cyan-400 text-xs tracking-[0.3em] uppercase font-bold">Education & Certifications</h2>
+                <div class="h-px bg-white/10 flex-grow ml-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Education Card -->
+                <div class="glass-panel p-8 lg:col-span-6 flex flex-col justify-between">
                     <div>
-                        <h3 class="text-2xl font-bold text-white">Machine Learning Lead <span class="text-slate-400 text-sm font-normal">(Internship)</span></h3>
-                        <p class="text-cyan-400 font-semibold mono text-base mt-1">Vigilantia Praesidium Pvt. Ltd.</p>
+                        <span class="mono text-xs text-cyan-400 uppercase tracking-wider font-semibold">Degree</span>
+                        <h3 class="text-xl font-bold text-white mt-2">Bachelor of Computer Applications (Honours with Research)</h3>
+                        <p class="text-slate-300 text-sm mt-1">Brainware University · Kolkata, India</p>
                     </div>
-                    <div class="mt-2 md:mt-0 text-slate-400 font-semibold mono text-xs px-3 py-1 rounded bg-slate-800 border border-slate-700">
-                        16 OCT 2025 — 15 APR 2026
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 mb-6">
-                    <span class="tag">YOLOv8</span>
-                    <span class="tag">Streamlit</span>
-                    <span class="tag">FaceNet</span>
-                    <span class="tag">MTCNN</span>
-                    <span class="tag">ESP32</span>
-                    <span class="tag">ECC Cryptography</span>
-                    <span class="tag">OpenCV</span>
-                </div>
-
-                <ul class="space-y-3 text-slate-300 text-sm md:text-base leading-relaxed">
-                    <li class="flex items-start">
-                        <span class="text-cyan-400 mr-3 mt-1.5 text-xs">◆</span>
-                        <span>Architected and delivered the <strong>Smart AI Saree Counting System</strong>, training custom YOLOv8 models to automate physical textile inventory tracking in real time via an interactive interface.</span>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-cyan-400 mr-3 mt-1.5 text-xs">◆</span>
-                        <span>Engineered real-time computer vision pipelines for facial verification and identification utilizing FaceNet and MTCNN with frame-averaged embeddings.</span>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-cyan-400 mr-3 mt-1.5 text-xs">◆</span>
-                        <span>Pioneered hardware-level security integrations by coupling deep learning outputs to ESP32 microcontrollers through elliptic curve cryptography (ECC) and AES-GCM secure messaging.</span>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-cyan-400 mr-3 mt-1.5 text-xs">◆</span>
-                        <span>Benchmarked and pruned computer vision models to enable sub-50ms inference latency across standard workstations and edge devices.</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Project Inventory -->
-        <section id="projects">
-            <h2 class="mono text-cyan-400 text-xs mb-8 tracking-[0.35em] uppercase font-bold">04 // Project Inventory</h2>
-            <div class="grid grid-cols-1 gap-8">
-                
-                <!-- Saree Counter -->
-                <div class="glass-panel p-8 group">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div class="mt-6 pt-5 border-t border-white/5 flex flex-wrap gap-6 text-sm">
                         <div>
-                            <span class="mono text-[11px] text-cyan-400 tracking-wider uppercase font-semibold">Industrial Computer Vision</span>
-                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-300 transition mt-1">Smart AI Saree Counting System</h3>
+                            <p class="text-xs text-slate-500 mono uppercase">CGPA</p>
+                            <p class="text-cyan-300 font-bold mono text-lg">9.20</p>
                         </div>
-                        <div class="mt-3 md:mt-0 flex flex-wrap gap-1.5">
-                            <span class="tag">YOLOv8</span>
-                            <span class="tag">Streamlit</span>
-                            <span class="tag">OpenCV</span>
-                            <span class="tag">Python</span>
-                        </div>
-                    </div>
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
-                        Engineered an end-to-end automated inventory inspection application for textile logistics. Trained custom object detection models capable of identifying overlapping fabric patterns and counting stored units accurately under challenging industrial lighting.
-                    </p>
-                    <ul class="text-slate-400 text-sm space-y-1.5 list-disc list-inside">
-                        <li>Built an interactive Streamlit UI providing live feed visualization, dynamic threshold tuning, and exportable counts.</li>
-                        <li>Optimized bounding box non-maximum suppression (NMS) to eliminate multi-detection errors on stacked garments.</li>
-                    </ul>
-                </div>
-
-                <!-- Gym Posture AI -->
-                <div class="glass-panel p-8 group">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
                         <div>
-                            <span class="mono text-[11px] text-emerald-400 tracking-wider uppercase font-semibold">Kinematics & Pose Estimation</span>
-                            <h3 class="text-2xl font-bold text-white group-hover:text-emerald-300 transition mt-1">Gym Posture Analysis & Fitness Assistant</h3>
-                        </div>
-                        <div class="mt-3 md:mt-0 flex flex-wrap gap-1.5">
-                            <span class="tag">MediaPipe</span>
-                            <span class="tag">OpenCV</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">Kinematics</span>
+                            <p class="text-xs text-slate-500 mono uppercase">Expected Graduation</p>
+                            <p class="text-white font-semibold mono text-lg">2027</p>
                         </div>
                     </div>
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
-                        Developed an edge vision system tracking joint angles across heavy compounds (squats, bench press, deadlifts) to identify form degradation in real time.
-                    </p>
-                    <ul class="text-slate-400 text-sm space-y-1.5 list-disc list-inside">
-                        <li>Audio-visual warnings fire immediately when anatomical angles deviate beyond safe mechanical thresholds.</li>
-                        <li>Equipped with kinematic review logs and rule-based hypertrophy workout and macronutrient suggestions.</li>
-                    </ul>
                 </div>
 
-                <!-- Identity Defenders -->
-                <div class="glass-panel p-8 group">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                <!-- Certifications Card -->
+                <div class="glass-panel p-8 lg:col-span-6 space-y-5">
+                    <span class="mono text-xs text-emerald-400 uppercase tracking-wider font-semibold block">Certifications</span>
+                    
+                    <div class="pb-4 border-b border-white/5 flex items-start justify-between gap-4">
                         <div>
-                            <span class="mono text-[11px] text-cyan-400 tracking-wider uppercase font-semibold">AI & Cryptography</span>
-                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-300 transition mt-1">Identity Defenders – Secured AI Access Control</h3>
+                            <h4 class="text-white font-semibold text-base">Complete AI: Understand AI, ML, DL, GenAI, LLM, NLP</h4>
+                            <p class="text-slate-400 text-xs mt-1">Artificial Intelligence, Machine Learning & Deep Learning Track</p>
                         </div>
-                        <div class="mt-3 md:mt-0 flex flex-wrap gap-1.5">
-                            <span class="tag">FaceNet</span>
-                            <span class="tag">MTCNN</span>
-                            <span class="tag">ESP32</span>
-                            <span class="tag">ECC</span>
-                            <span class="tag">AES-GCM</span>
-                        </div>
+                        <span class="tag-emerald shrink-0">2025</span>
                     </div>
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
-                        Designed an access control infrastructure linking facial biometric authentication directly to physical solenoid locks over an encrypted bus.
-                    </p>
-                    <ul class="text-slate-400 text-sm space-y-1.5 list-disc list-inside">
-                        <li>Validates user identity via FaceNet embeddings, triggering Telegram security alerts with image captures on intruders.</li>
-                        <li>Transmits cryptographically signed (ECC + AES-GCM) unlock pulses to prevent hardware interception.</li>
-                    </ul>
-                </div>
 
-                <!-- Attendance System -->
-                <div class="glass-panel p-8 group">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                    <div class="flex items-start justify-between gap-4">
                         <div>
-                            <span class="mono text-[11px] text-cyan-400 tracking-wider uppercase font-semibold">Edge Recognition</span>
-                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-300 transition mt-1">Automated Student Attendance & Analytics</h3>
+                            <h4 class="text-white font-semibold text-base">Python Programming Complete Beginners Course Bootcamp</h4>
+                            <p class="text-slate-400 text-xs mt-1">Core Python Programming & Applied Development</p>
                         </div>
-                        <div class="mt-3 md:mt-0 flex flex-wrap gap-1.5">
-                            <span class="tag">FaceNet</span>
-                            <span class="tag">OpenCV</span>
-                            <span class="tag">Pandas</span>
-                            <span class="tag">Telegram Bot</span>
-                        </div>
+                        <span class="tag shrink-0">2025</span>
                     </div>
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
-                        Built a multi-target facial recognition attendance logging system running concurrently on commodity hardware with automated reporting.
-                    </p>
-                    <ul class="text-slate-400 text-sm space-y-1.5 list-disc list-inside">
-                        <li>Handles simultaneous multi-student detection with temporal embedding averaging to minimize false rejections.</li>
-                        <li>Automates daily/weekly statistical attendance report generation transmitted directly to faculty Telegram channels.</li>
-                    </ul>
-                </div>
-
-                <!-- Road Guard AI -->
-                <div class="glass-panel p-8 group">
-                    <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
-                        <div>
-                            <span class="mono text-[11px] text-cyan-400 tracking-wider uppercase font-semibold">ADAS & Safety</span>
-                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-300 transition mt-1">Road Guard AI – Drowsiness & Collision Avoidance</h3>
-                        </div>
-                        <div class="mt-3 md:mt-0 flex flex-wrap gap-1.5">
-                            <span class="tag">YOLO</span>
-                            <span class="tag">EAR Metric</span>
-                            <span class="tag">Arduino</span>
-                            <span class="tag">Ultrasonic</span>
-                        </div>
-                    </div>
-                    <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-4">
-                        Engineered a vehicular coprocessor monitoring operator alertness via Eye Aspect Ratio (EAR) metrics alongside forward-facing obstacle ranging.
-                    </p>
-                    <ul class="text-slate-400 text-sm space-y-1.5 list-disc list-inside">
-                        <li>Triggers low-latency physical buzzer alarms when sustained eyelid closure or head drooping is detected.</li>
-                        <li>Integrates forward ultrasonic telemetry and object bounding boxes for proactive collision warnings.</li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Focus Areas -->
-        <section id="hobbies">
-            <h2 class="mono text-cyan-400 text-xs mb-8 tracking-[0.35em] uppercase font-bold">05 // Focus Areas & Interests</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-panel p-8">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-bold mb-4 mono text-sm">
-                        01
-                    </div>
-                    <h3 class="text-white font-bold text-lg mb-2">Smart IoT Systems</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Architecting full-stack hardware-to-cloud automated systems integrating microcontrollers (ESP32/Arduino) with on-device computer vision.
-                    </p>
-                </div>
-
-                <div class="glass-panel p-8">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-bold mb-4 mono text-sm">
-                        02
-                    </div>
-                    <h3 class="text-white font-bold text-lg mb-2">Automation & Bots</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Writing bespoke background automation engines, webhooks, and intelligent Telegram bots for alerting, metrics harvesting, and reporting.
-                    </p>
-                </div>
-
-                <div class="glass-panel p-8">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-300 font-bold mb-4 mono text-sm">
-                        03
-                    </div>
-                    <h3 class="text-white font-bold text-lg mb-2">Applied Biomechanics</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Analyzing hypertrophy kinetics, strength training mechanics, and nutrition science to build intelligent vision tools for form correction.
-                    </p>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer Contact -->
-    <footer id="contact" class="py-20 border-t border-white/5 bg-slate-950/70">
-        <div class="max-w-4xl mx-auto text-center px-6">
-            <h2 class="text-3xl md:text-5xl font-black mb-4 text-white">Let's Connect</h2>
-            <p class="text-slate-400 text-sm md:text-base mb-12">Open to ML engineering discussions, research collaborations, and production deployments.</p>
-            
-            <div class="grid md:grid-cols-3 gap-6 text-slate-400 mb-16">
-                <div class="glass-panel p-6 text-left">
-                    <p class="text-xs uppercase mono mb-1 text-cyan-400">Email</p>
-                    <a href="mailto:suryapaul713427@gmail.com" class="text-white text-sm hover:text-cyan-300 transition break-all">suryapaul713427@gmail.com</a>
-                </div>
-                <div class="glass-panel p-6 text-left">
-                    <p class="text-xs uppercase mono mb-1 text-cyan-400">Phone</p>
-                    <a href="tel:+917719338154" class="text-white text-sm hover:text-cyan-300 transition">+91 7719338154</a>
-                </div>
-                <div class="glass-panel p-6 text-left">
-                    <p class="text-xs uppercase mono mb-1 text-cyan-400">LinkedIn</p>
-                    <a href="https://linkedin.com/in/suraj-paul-949875284" target="_blank" class="text-white text-sm hover:text-cyan-300 transition">Suraj Paul</a>
+    <!-- Footer / Contact -->
+    <footer id="contact" class="scroll-mt-20 py-20 border-t border-white/5 bg-slate-950/80">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="glass-panel p-8 md:p-12 text-center mb-12">
+                <p class="mono text-xs text-cyan-400 uppercase tracking-[0.3em] mb-3">Contact</p>
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Let's Build Intelligent Systems Together</h2>
+                <p class="text-slate-400 text-sm md:text-base max-w-xl mx-auto mb-8">
+                    Actively seeking AI/ML Engineering, Computer Vision, and Research opportunities. Reach out directly via email or connect on LinkedIn.
+                </p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+                    <a href="mailto:suryapaul713427@gmail.com" class="p-4 rounded-xl bg-slate-900/80 border border-white/5 hover:border-cyan-400/40 transition">
+                        <p class="text-[11px] uppercase mono text-cyan-400 mb-1">Email</p>
+                        <p class="text-white text-sm truncate">suryapaul713427@gmail.com</p>
+                    </a>
+                    <a href="tel:+917719338154" class="p-4 rounded-xl bg-slate-900/80 border border-white/5 hover:border-cyan-400/40 transition">
+                        <p class="text-[11px] uppercase mono text-cyan-400 mb-1">Phone</p>
+                        <p class="text-white text-sm">+91 7719338154</p>
+                    </a>
+                    <a href="https://www.linkedin.com/in/surajpaul2005" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-900/80 border border-white/5 hover:border-cyan-400/40 transition">
+                        <p class="text-[11px] uppercase mono text-cyan-400 mb-1">LinkedIn</p>
+                        <p class="text-white text-sm truncate">linkedin.com/in/surajpaul2005</p>
+                    </a>
+                    <a href="https://github.com/Suraj713427" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-900/80 border border-white/5 hover:border-cyan-400/40 transition">
+                        <p class="text-[11px] uppercase mono text-cyan-400 mb-1">GitHub</p>
+                        <p class="text-white text-sm truncate">github.com/Suraj713427</p>
+                    </a>
                 </div>
             </div>
-            
-            <p class="mono text-xs text-slate-600 tracking-widest uppercase">© Suraj Paul — Engineered for Deep Learning & Performance</p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs mono text-slate-500">
+                <p>© 2026 Suraj Paul · West Bengal, India</p>
+                <p>AI/ML Engineer · Computer Vision · Deep Learning</p>
+            </div>
         </div>
     </footer>
 
-    <!-- 3D Neural Isometric Loop Engine -->
+    <!-- Interactive AI / Computer Vision Neural Canvas -->
     <script>
         const canvas = document.getElementById('tensorCanvas');
         const ctx = canvas.getContext('2d');
 
-        let width, height, centerX, centerY;
+        let width, height;
         let time = 0;
+        const mouse = { x: -9999, y: -9999 };
 
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            centerX = width * 0.5;
-            centerY = height * 0.45;
-        }
-
-        // Isometric projection matrix (True 30° / 60° transformation)
-        function projectIso(x, y, z) {
-            const isoX = (x - y) * Math.cos(Math.PI / 6);
-            const isoY = (x + y) * Math.sin(Math.PI / 6) - z;
-            return {
-                x: centerX + isoX,
-                y: centerY + isoY
-            };
-        }
-
-        // Neural Architecture Setup (Layers along 3D X-axis)
-        const layers = [
-            { count: 4, x: -320, color: '34, 211, 238' },    // Input Layer (Cyan)
-            { count: 6, x: -140, color: '99, 102, 241' },   // Hidden 1 (Indigo)
-            { count: 5, x: 60,   color: '129, 140, 248' },   // Hidden 2 / Tensor (Lavender)
-            { count: 3, x: 260,  color: '16, 185, 129' }     // Latent Output (Emerald)
-        ];
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
 
         let nodes = [];
-        let synapses = [];
         let pulses = [];
+        let cvBoxes = [];
 
-        function buildNeuralSystem() {
-            nodes = [];
-            synapses = [];
-            pulses = [];
-
-            layers.forEach((layer, layerIdx) => {
-                const spacingY = 90;
-                const startY = -((layer.count - 1) * spacingY) / 2;
-
-                for (let i = 0; i < layer.count; i++) {
-                    const node = {
-                        id: `${layerIdx}-${i}`,
-                        layer: layerIdx,
-                        baseX: layer.x,
-                        baseY: startY + i * spacingY,
-                        baseZ: 0,
-                        radius: layerIdx === 0 || layerIdx === 3 ? 4.5 : 3.5,
-                        color: layer.color,
-                        phase: Math.random() * Math.PI * 2
-                    };
-                    nodes.push(node);
-                }
-            });
-
-            // Connect sequential layers
-            for (let l = 0; l < layers.length - 1; l++) {
-                const sourceNodes = nodes.filter(n => n.layer === l);
-                const targetNodes = nodes.filter(n => n.layer === l + 1);
-
-                sourceNodes.forEach(src => {
-                    targetNodes.forEach(tgt => {
-                        synapses.push({
-                            source: src,
-                            target: tgt,
-                            weight: 0.2 + Math.random() * 0.8
-                        });
-                    });
-                });
-            }
-
-            // Synaptic signal pulses
-            for (let i = 0; i < 28; i++) {
-                const syn = synapses[Math.floor(Math.random() * synapses.length)];
-                pulses.push({
-                    synapse: syn,
-                    progress: Math.random(),
-                    speed: 0.003 + Math.random() * 0.004,
-                    color: syn.target.color
-                });
-            }
-        }
-
-        // Floating ambient tensor mathematical glyphs
-        const mathTokens = [
-            'W ∈ ℝ^{d×k}', 'σ(Wx + b)', '∇_θ L', '∂L/∂w', 'softmax', 'z = f(x)', 'dim = 512', 'Loss: 0.014', 'ReLU(x)'
+        const cvLabels = [
+            'YOLO_V8 // 0.98',
+            'FACENET_EMB // 512D',
+            'CV_TRACK // ACTIVE',
+            'TENSOR_OP // CUDA',
+            'ECC_LOCK // VERIFIED'
         ];
 
-        const floaters = Array.from({ length: 14 }, (_, i) => ({
-            text: mathTokens[i % mathTokens.length],
-            x: (Math.random() - 0.5) * 800,
-            y: (Math.random() - 0.5) * 600,
-            z: Math.random() * 120 - 40,
-            speed: 0.15 + Math.random() * 0.25,
-            phase: Math.random() * Math.PI * 2,
-            opacity: 0.12 + Math.random() * 0.18
-        }));
+        function initScene() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
 
-        // Render ambient loss curves in isometric background plane
-        function drawLossCurve(t) {
-            ctx.save();
-            ctx.beginPath();
-            const start3D = { x: -450, y: -250, z: -80 };
-            let p0 = projectIso(start3D.x, start3D.y, start3D.z);
-            ctx.moveTo(p0.x, p0.y);
+            const nodeCount = Math.min(68, Math.floor((width * height) / 22000));
+            nodes = Array.from({ length: nodeCount }, () => {
+                const palette = ['34, 211, 238', '99, 102, 241', '16, 185, 129'];
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    radius: 1.6 + Math.random() * 1.6,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    phase: Math.random() * Math.PI * 2
+                };
+            });
 
-            for (let x = -450; x <= 450; x += 15) {
-                // Exponential decay curve + sine ripple (mimics training loss)
-                const normX = (x + 450) / 900;
-                const decay = Math.exp(-normX * 3.2) * 160;
-                const harmonic = Math.sin(normX * 12 + t * 1.5) * 8;
-                const y = -250 + normX * 40;
-                const z = -80 + decay + harmonic;
-                const pt = projectIso(x, y, z);
-                ctx.lineTo(pt.x, pt.y);
-            }
+            pulses = Array.from({ length: 16 }, () => ({
+                from: Math.floor(Math.random() * nodeCount),
+                to: Math.floor(Math.random() * nodeCount),
+                progress: Math.random(),
+                speed: 0.008 + Math.random() * 0.01
+            }));
 
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)';
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-            ctx.restore();
+            cvBoxes = Array.from({ length: 5 }, (_, i) => ({
+                x: Math.random() * (width - 180) + 40,
+                y: Math.random() * (height - 120) + 40,
+                w: 95 + Math.random() * 65,
+                h: 58 + Math.random() * 40,
+                vx: (Math.random() - 0.5) * 0.16,
+                vy: (Math.random() - 0.5) * 0.16,
+                label: cvLabels[i % cvLabels.length],
+                phase: Math.random() * Math.PI * 2
+            }));
         }
 
-        // Render subtle isometric tensor grid plane
-        function drawTensorGrid(t) {
-            const gridSize = 380;
-            const step = 60;
+        function drawCornerBox(box, alpha) {
+            const { x, y, w, h, label } = box;
+            const c = 10;
             ctx.save();
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+            ctx.lineWidth = 1;
 
-            // X-axis parallel lines
-            for (let y = -gridSize; y <= gridSize; y += step) {
-                const p1 = projectIso(-gridSize, y, -90);
-                const p2 = projectIso(gridSize, y, -90);
-                const alpha = (1 - Math.abs(y) / (gridSize + 40)) * 0.08;
-                ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-            }
+            ctx.beginPath();
+            ctx.moveTo(x, y + c); ctx.lineTo(x, y); ctx.lineTo(x + c, y);
+            ctx.moveTo(x + w - c, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + c);
+            ctx.moveTo(x + w, y + h - c); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w - c, y + h);
+            ctx.moveTo(x + c, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h - c);
+            ctx.stroke();
 
-            // Y-axis parallel lines
-            for (let x = -gridSize; x <= gridSize; x += step) {
-                const p1 = projectIso(x, -gridSize, -90);
-                const p2 = projectIso(x, gridSize, -90);
-                const alpha = (1 - Math.abs(x) / (gridSize + 40)) * 0.08;
-                ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-            }
+            ctx.font = '10px "JetBrains Mono", monospace';
+            ctx.fillStyle = `rgba(34, 211, 238, ${alpha * 1.15})`;
+            ctx.fillText(label, x + 2, y - 6);
             ctx.restore();
         }
 
         function animate() {
-            time += 0.012;
+            time += 0.015;
             ctx.clearRect(0, 0, width, height);
 
-            // Layer 1: Isometric Grid Plane
-            drawTensorGrid(time);
-
-            // Layer 2: Ambient Mathematical Loss Descent Curve
-            drawLossCurve(time);
-
-            // Layer 3: Floating Matrices & Formulas
-            ctx.save();
-            ctx.font = '11px "JetBrains Mono", monospace';
-            floaters.forEach(f => {
-                const waveY = f.y + Math.sin(time * f.speed + f.phase) * 35;
-                const waveZ = f.z + Math.cos(time * 0.4 + f.phase) * 20;
-                const pt = projectIso(f.x, waveY, waveZ);
-                const pulseAlpha = f.opacity * (0.6 + 0.4 * Math.sin(time * 1.2 + f.phase));
-                
-                ctx.fillStyle = `rgba(148, 163, 184, ${pulseAlpha})`;
-                ctx.fillText(f.text, pt.x, pt.y);
-            });
-            ctx.restore();
-
-            // Layer 4: Synaptic Tensor Connections (Lines)
-            synapses.forEach(syn => {
-                const zOffsetSrc = Math.sin(time * 1.5 + syn.source.phase) * 12;
-                const zOffsetTgt = Math.sin(time * 1.5 + syn.target.phase) * 12;
-
-                const p1 = projectIso(syn.source.baseX, syn.source.baseY, syn.source.baseZ + zOffsetSrc);
-                const p2 = projectIso(syn.target.baseX, syn.target.baseY, syn.target.baseZ + zOffsetTgt);
-
-                const grad = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
-                grad.addColorStop(0, `rgba(${syn.source.color}, 0.12)`);
-                grad.addColorStop(1, `rgba(${syn.target.color}, 0.12)`);
-
-                ctx.strokeStyle = grad;
-                ctx.lineWidth = syn.weight * 1.1;
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
+            cvBoxes.forEach(box => {
+                box.x += box.vx;
+                box.y += box.vy;
+                if (box.x < 20 || box.x + box.w > width - 20) box.vx *= -1;
+                if (box.y < 80 || box.y + box.h > height - 20) box.vy *= -1;
+                const alpha = 0.09 + 0.05 * Math.sin(time + box.phase);
+                drawCornerBox(box, alpha);
             });
 
-            // Layer 5: Dynamic Signal Pulses (Synapses Firing)
-            pulses.forEach(pulse => {
-                pulse.progress += pulse.speed;
-                if (pulse.progress >= 1) {
-                    pulse.progress = 0;
-                    // Pick another random synapse to maintain infinite loop seamlessly
-                    pulse.synapse = synapses[Math.floor(Math.random() * synapses.length)];
-                    pulse.color = pulse.synapse.target.color;
+            const maxDist = 155;
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+
+                if (n.x < 0 || n.x > width) n.vx *= -1;
+                if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                const dxm = mouse.x - n.x;
+                const dym = mouse.y - n.y;
+                const distM = Math.hypot(dxm, dym);
+                if (distM < 180) {
+                    ctx.beginPath();
+                    ctx.moveTo(n.x, n.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - distM / 180) * 0.22})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
                 }
 
-                const s = pulse.synapse.source;
-                const t = pulse.synapse.target;
-                const zSrc = Math.sin(time * 1.5 + s.phase) * 12;
-                const zTgt = Math.sin(time * 1.5 + t.phase) * 12;
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const m = nodes[j];
+                    const dist = Math.hypot(n.x - m.x, n.y - m.y);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * 0.16;
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
 
-                const curX = s.baseX + (t.baseX - s.baseX) * pulse.progress;
-                const curY = s.baseY + (t.baseY - s.baseY) * pulse.progress;
-                const curZ = (s.baseZ + zSrc) + ((t.baseZ + zTgt) - (s.baseZ + zSrc)) * pulse.progress;
-
-                const pt = projectIso(curX, curY, curZ);
+            pulses.forEach(p => {
+                const a = nodes[p.from];
+                const b = nodes[p.to];
+                if (!a || !b) return;
+                const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                if (dist > maxDist * 1.4 || p.progress >= 1) {
+                    p.from = Math.floor(Math.random() * nodes.length);
+                    p.to = Math.floor(Math.random() * nodes.length);
+                    p.progress = 0;
+                    return;
+                }
+                p.progress += p.speed;
+                const px = a.x + (b.x - a.x) * p.progress;
+                const py = a.y + (b.y - a.y) * p.progress;
 
                 ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${pulse.color}, 0.95)`;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = `rgba(${pulse.color}, 0.9)`;
+                ctx.arc(px, py, 2, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(34, 211, 238, 0.9)';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = 'rgba(34, 211, 238, 0.9)';
                 ctx.fill();
                 ctx.shadowBlur = 0;
             });
 
-            // Layer 6: Neural Nodes (Spheres with Depth Glow)
-            nodes.forEach(node => {
-                const zOffset = Math.sin(time * 1.5 + node.phase) * 12;
-                const pt = projectIso(node.baseX, node.baseY, node.baseZ + zOffset);
-                const pulse = 0.7 + 0.3 * Math.sin(time * 2.2 + node.phase);
-
-                // Outer ambient glow ring
+            nodes.forEach(n => {
+                const glow = 0.65 + 0.35 * Math.sin(time * 1.8 + n.phase);
                 ctx.beginPath();
-                ctx.arc(pt.x, pt.y, node.radius * 2.4 * pulse, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${node.color}, 0.08)`;
-                ctx.fill();
-
-                // Core Node
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, node.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${node.color}, ${0.85 * pulse})`;
-                ctx.shadowBlur = 14;
-                ctx.shadowColor = `rgba(${node.color}, 0.8)`;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-
-                // Center core highlight
-                ctx.beginPath();
-                ctx.arc(pt.x - 0.7, pt.y - 0.7, node.radius * 0.35, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
+                ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${n.color}, ${0.7 * glow})`;
                 ctx.fill();
             });
 
             requestAnimationFrame(animate);
         }
 
-        window.addEventListener('resize', () => {
-            resize();
-            buildNeuralSystem();
-        });
-
-        resize();
-        buildNeuralSystem();
+        window.addEventListener('resize', initScene);
+        initScene();
         animate();
     </script>
 </body>
